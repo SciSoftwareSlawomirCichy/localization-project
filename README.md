@@ -25,7 +25,7 @@ Opcjonalnie `GEMINI_MODEL` (domyślnie `gemini-3.8-flash`; `gemini-2.5-flash` je
 Wszystkie ścieżki mogą być bezwzględne. Opcje wspólne (`--engine`, `--model`, `--glossary`) stoją **przed** nazwą polecenia.
 
 | Polecenie | Zastosowanie |
-|---|---|
+| :--- | :--- |
 | `ping` | jedno zapytanie testowe: sprawdza klucz i model |
 | `models` | lista modeli dostępnych dla klucza (gdy model wycofano) |
 | `translate --input PLIK [--input PLIK2] --target es fr ko --outdir KATALOG [--src en]` | tłumaczenie na kolejne języki |
