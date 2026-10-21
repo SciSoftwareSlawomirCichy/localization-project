@@ -16,7 +16,9 @@ Klucz API w pliku `.env` obok skryptu (nie trafia do gita, nigdy nie jest wypisy
 GEMINI_API_KEY=TUTAJ_WKLEJ_TWOJ_KLUCZ_API
 ```
 
-Opcjonalnie `GEMINI_MODEL` (domyślnie `gemini-2.5-flash`) albo `--model`.
+Opcjonalnie `GEMINI_MODEL` (domyślnie `gemini-3.8-flash`; `gemini-2.5-flash` jest niedostępny dla nowych użytkowników) albo
+`--model`. Listę modeli dla klucza pokazuje polecenie `models`. Połączenie SSL używa magazynu certyfikatów systemu
+(`truststore`), co jest potrzebne za firmowym proxy z własnym CA.
 
 ## Polecenia
 

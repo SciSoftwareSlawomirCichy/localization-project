@@ -28,7 +28,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
 LANGUAGE_NAMES = {
     "en": "English", "pl": "Polish", "de": "German", "es": "Spanish", "fr": "French", "ko": "Korean",
@@ -161,6 +161,11 @@ class GeminiEngine:
     def __init__(self, model):
         from dotenv import load_dotenv
         load_dotenv(HERE / ".env")
+        try:  # magazyn certyfikatów systemu (firmowe proxy z własnym CA); weryfikacja SSL zostaje włączona
+            import truststore
+            truststore.inject_into_ssl()
+        except ImportError:
+            pass
         key = os.getenv("GEMINI_API_KEY")
         if not key or key == "TUTAJ_WKLEJ_TWOJ_KLUCZ_API":
             raise SystemExit("Brak poprawnego GEMINI_API_KEY w pliku .env obok localizer.py")
