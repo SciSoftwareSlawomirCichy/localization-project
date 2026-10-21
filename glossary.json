@@ -1,0 +1,19 @@
+{
+  "keep": [
+    "Case", "TypeCase", "TypeCode", "Store", "Mercury", "HgDB", "OpenAPI", "Swagger", "OAuth", "Lucene", "JSON", "XML",
+    "SOAP", "REST", "DTO", "ID", "URL", "UUID", "LOB"
+  ],
+  "terms": {
+    "de": {
+      "case": "Fall",
+      "case type": "Falltyp",
+      "case group": "Fallgruppe",
+      "store": "Lager",
+      "node": "Knoten",
+      "relationship": "Beziehung",
+      "mount point": "Einhängepunkt",
+      "envelope": "Umschlag",
+      "dictionary": "Wörterbuch"
+    }
+  }
+}
