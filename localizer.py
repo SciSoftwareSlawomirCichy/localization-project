@@ -130,6 +130,8 @@ def glossary_text(glossary, lang):
     keep = glossary.get("keep", [])
     if keep:
         parts.append("Keep these terms exactly as written, untranslated: " + ", ".join(keep) + ".")
+    parts.extend(glossary.get("style", []))
+    parts.extend(glossary.get("style_by_lang", {}).get(lang, []))
     terms = glossary.get("terms", {}).get(lang, {})
     if terms:
         parts.append("Use these term translations consistently: " + "; ".join(f'"{k}" -> "{v}"' for k, v in terms.items()) + ".")

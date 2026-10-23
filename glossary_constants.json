@@ -1,0 +1,54 @@
+{
+  "keep": [
+    "Case",
+    "TypeCase",
+    "TypeCode",
+    "Store",
+    "Mercury",
+    "HgDB",
+    "OpenAPI",
+    "Swagger",
+    "OAuth",
+    "Lucene",
+    "JSON",
+    "XML",
+    "SOAP",
+    "REST",
+    "DTO",
+    "ID",
+    "URL",
+    "UUID",
+    "LOB",
+    "Authorize",
+    "Request body",
+    "mercury-ws-app"
+  ],
+  "style": [
+    "The texts are complete sentences or notes of API documentation: keep full sentences as sentences with the capitalization and the final period of the source.",
+    "Keep field and parameter names (jsonNode, dto, caseId, fieldName, typeCodes, forceChangeType, context.decodeRequest, ...) and placeholders {0}, {1} exactly as written."
+  ],
+  "terms": {
+    "de": {
+      "case": "Fall",
+      "case type": "Falltyp",
+      "case group": "Fallgruppe",
+      "store": "Lager",
+      "node": "Knoten",
+      "relationship": "Beziehung",
+      "mount point": "Einhängepunkt",
+      "envelope": "Umschlag",
+      "dictionary": "Wörterbuch",
+      "version": "Version"
+    },
+    "en": {
+      "katalog spraw": "case catalog",
+      "katalog": "catalog",
+      "stronicowany / stronicowane / z wynikami stronicowanymi": "paged / with paged results"
+    }
+  },
+  "style_by_lang": {
+    "de": [
+      "German nouns are always capitalized, also when the source text starts with a lowercase letter (e.g. 'version' -> 'Version', 'versions' -> 'Versionen')."
+    ]
+  }
+}

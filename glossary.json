@@ -3,6 +3,12 @@
     "Case", "TypeCase", "TypeCode", "Store", "Mercury", "HgDB", "OpenAPI", "Swagger", "OAuth", "Lucene", "JSON", "XML",
     "SOAP", "REST", "DTO", "ID", "URL", "UUID", "LOB"
   ],
+  "style_by_lang": {
+    "en": [
+      "Descriptions of operations are noun phrases, not verbs: write 'Retrieval of ...', 'Searching for ...', 'Loading of ...', 'Saving of ...', 'Removal of ...' (never 'Retrieves ...' or 'Get ...').",
+      "Descriptions of parameters and return values are short lower-case noun phrases without a final period."
+    ]
+  },
   "terms": {
     "de": {
       "case": "Fall",

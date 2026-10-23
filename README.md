@@ -66,3 +66,30 @@ Skróty `translate.py`, `review_de.py`, `validate.py` wywołują te same polecen
 Dla każdej pary (źródło, obecne tłumaczenie) model zwraca końcowy tekst i krótką uwagę. Zmiany z błędnymi zmiennymi są
 odrzucane (zostaje obecny tekst). Wynik: plik `KATALOG/<nazwa pliku>` z naniesionymi poprawkami oraz
 `review_<język>_report.txt` (klucz, źródło, było, jest, uwaga). Raport warto przejrzeć przed przeniesieniem pliku.
+
+## Uzupełnianie katalogów opisów API: `openapi_docs_sync.py`
+
+Po zmianie API (`I*Action`, `I*ExtRest`) generator REST (`mercury-ws-app-rest-generator`, faza `compile`) zapisuje brakujące
+klucze katalogów `openapi-docs_<język>.properties` w `target/openapi-doc-report.txt` (sekcje „Brakujące tłumaczenia”) oraz
+jako gotowe fragmenty w `target/openapi-docs-missing/openapi-docs-missing_<język>.properties` (`klucz=tekst z adnotacji`).
+Skrypt zamienia je na uzupełnione katalogi:
+
+1. łączy braki ze wszystkich języków i przypisuje klucz do katalogu (repozytorium), który ma klucze tego samego interfejsu,
+2. tłumaczy `pl` → `en`, potem `en` → `de es fr ko` (`localizer.py translate`), waliduje i robi `review` niemieckiego,
+3. wstawia klucze alfabetycznie do katalogów wszystkich języków (istniejących nie zmienia).
+
+Bez `--apply` to tylko **plan** (nic nie jest wysyłane do Gemini ani zapisywane). Z `--apply` teksty opisów API trafiają do Gemini.
+
+```bash
+.venv/Scripts/python.exe openapi_docs_sync.py \
+  --missing D:/workspace/git/mercury/mercury-ws-app-rest-generator/target/openapi-docs-missing \
+  --catalog D:/workspace/git/mercury-lib/mercury-ws-server-api/src/main/resources/META-INF/mercury \
+  --catalog D:/workspace/git/mercury/mercury-ws-app/src/main/resources/META-INF/mercury \
+  --apply
+```
+
+Opcje: `--src` (język fragmentów, domyślnie `pl`), `--engine fake` (próba potoku bez sieci), `--workdir`. Kody wyjścia: 0 gotowe,
+2 klucz bez katalogu, 3 błąd tłumaczenia lub walidacji. Klucze bez tekstu źródłowego (teksty stałe generatora) skrypt tylko
+wypisuje. Po zmianie katalogów trzeba przebudować lib i aplikację, a raport generatora powinien być pusty.
+
+Bramka: `mvn ... -Dopenapi.failOnMissingTranslations=true` przerywa generację przy brakach (domyślnie tylko ostrzeżenie).
